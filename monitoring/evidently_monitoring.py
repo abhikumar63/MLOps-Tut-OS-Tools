@@ -1,15 +1,21 @@
 import evidently
-from evidently import ColumnMapping
-from evidently.report import Report
-from evidently.metric_preset import DataDriftPreset, TargetDriftPreset, DataQualityPreset, RegressionPreset
-from evidently.metrics import ColumnSummaryMetric, ColumnQuantileMetric, ColumnDriftMetric
-from evidently.test_suite import TestSuite
-from evidently.test_preset import DataStabilityTestPreset, NoTargetPerformanceTestPreset, RegressionTestPreset, DataDriftTestPreset
-from evidently.tests import TestNumberOfDriftedColumns
-from evidently.ui.workspace import Workspace
-from evidently.ui.workspace import WorkspaceBase, RemoteWorkspace
-from evidently.ui.dashboards import DashboardPanelCounter, DashboardPanelPlot, ReportFilter, PanelValue, PlotType, CounterAgg, TestSuitePanelType, DashboardPanelTestSuite
-from evidently.renderers.html_widgets import WidgetSize
+from evidently.legacy.pipeline.column_mapping import ColumnMapping
+from evidently.legacy.report import Report
+from evidently.legacy.metric_preset import (
+    DataDriftPreset,
+    TargetDriftPreset,
+    DataQualityPreset,
+    RegressionPreset,
+)
+from evidently.legacy.metrics import ColumnSummaryMetric, ColumnQuantileMetric, ColumnDriftMetric
+from evidently.legacy.test_suite import TestSuite
+from evidently.legacy.test_preset import DataStabilityTestPreset, NoTargetPerformanceTestPreset, RegressionTestPreset, DataDriftTestPreset
+from evidently.legacy.tests import TestNumberOfDriftedColumns
+from evidently.legacy.ui.base import Project
+from evidently.legacy.ui.workspace import Workspace
+from evidently.legacy.ui.workspace import WorkspaceBase, RemoteWorkspace
+from evidently.legacy.ui.dashboards import DashboardPanelCounter, DashboardPanelPlot, ReportFilter, PanelValue, PlotType, CounterAgg, TestSuitePanelType, DashboardPanelTestSuite
+from evidently.legacy.renderers.html_widgets import WidgetSize
 
 from abc import ABC, abstractmethod
 import pandas as pd
@@ -97,7 +103,7 @@ class Monitoring:
         print("Report Created successfully!!")
         return report
 
-    def add_dashboard_panel(self, project: evidently.ui.base.Project, panel_type: str, **kwargs):
+    def add_dashboard_panel(self, project: Project, panel_type: str, **kwargs):
         match panel_type:
             case "Counter":
                 project.dashboard.add_panel(
@@ -174,7 +180,7 @@ class Monitoring:
         project.save()
         print(f"Panel {panel_type} created!!")
 
-    def delete_dashboard(self, project: evidently.ui.base.Project):
+    def delete_dashboard(self, project: Project):
         project.dashboard.panels = []
         project.save()
         print("Panels deleted!!")
